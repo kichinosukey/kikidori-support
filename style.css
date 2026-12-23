@@ -1,0 +1,133 @@
+/* ききどり サポート。色は DESIGN.md に合わせる */
+:root {
+  color-scheme: light dark;
+  --navy: #17211c;
+  --cream: #f3f6f3;
+
+  --bg: #f3f6f3;
+  --text: #2a352f;
+  --heading: #17211c;
+  --muted: #4b5851;
+  --link: #2f5f46;
+  --rule: #b9c2bc;
+  --accent: #6f7f76;           /* 線と飾りだけに使う */
+  --band-bg: #17211c;
+  --band-text: #f3f6f3;
+  --callout-bg: #dfe4e0;
+  --focus: #2f6b4c;
+
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: 1.375rem;
+  --step-3: 1.75rem;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1310;
+    --text: #d5dcd7;
+    --heading: #e9eeea;
+    --muted: #a3b0a8;
+    --link: #9ccbb0;
+    --rule: #34413a;
+    --accent: #6f7f76;
+    --band-bg: #1b2620;
+    --callout-bg: #1b2620;
+    --focus: #9ccbb0;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: var(--step-0);
+  line-height: 1.85;
+  overflow-x: clip;
+}
+
+/* 上の帯: アプリ名。どのページでも同じ場所に出す */
+.site {
+  background: var(--band-bg);
+  color: var(--band-text);
+}
+.site-inner {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.site a {
+  color: var(--band-text);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+}
+.site img { display: block; }
+
+main, .footer-inner {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 var(--space-2);
+}
+main { padding-top: var(--space-4); padding-bottom: var(--space-4); }
+
+h1, h2 { color: var(--heading); line-height: 1.45; text-wrap: balance; }
+h1 { font-size: var(--step-3); margin: 0 0 var(--space-1); }
+h2 {
+  font-size: var(--step-2);
+  margin: var(--space-4) 0 var(--space-2);
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+p, li, dd { text-wrap: pretty; }
+p { margin: 0 0 var(--space-2); }
+ul { padding-left: 1.25rem; margin: 0 0 var(--space-3); }
+li { margin-bottom: 0.4rem; }
+li::marker { color: var(--accent); }
+
+a { color: var(--link); text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+a:active { opacity: 0.7; }
+a:focus-visible, .button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+.lead { font-size: var(--step-1); }
+.date, .note { color: var(--muted); font-size: var(--step--1); }
+.crumb { color: var(--muted); font-size: var(--step--1); margin-bottom: var(--space-2); }
+
+hr { margin: var(--space-5) 0; border: 0; border-top: 1px solid var(--rule); }
+
+dl { margin: 0; }
+dt { color: var(--heading); font-weight: 700; margin-top: var(--space-3); }
+dd { margin: 0.3rem 0 0; }
+
+.button {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: var(--space-1) var(--space-3); border-radius: 999px; border: 2px solid var(--accent);
+  color: var(--heading); text-decoration: none; font-weight: 700;
+}
+
+.skip {
+  position: absolute; left: var(--space-2); top: -4rem;
+  background: var(--cream); color: var(--navy); padding: var(--space-1) var(--space-2);
+  border-radius: 8px; font-weight: 700; z-index: 10;
+}
+.skip:focus { top: var(--space-1); }
+
+footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: var(--step--1); }
+.footer-inner { padding-top: var(--space-3); padding-bottom: var(--space-4); }
+footer a { color: var(--muted); white-space: nowrap; }
+.site a:focus-visible { outline-color: var(--cream); }
